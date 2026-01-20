@@ -13,11 +13,18 @@
         android:theme="@style/Theme.Restart_android_project"
         tools:targetApi="31">
         <activity
+            android:name=".ListViewActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".DialogActivity"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.Dialog" />
-
-
         <activity
             android:name=".ThirdActivity"
             android:exported="true">
@@ -31,13 +38,9 @@
         </activity>
         <activity
             android:name=".FirstActivity"
-            android:launchMode="singleTask"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            android:exported="true"
+            android:launchMode="standard">
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".SecondActivity"
