@@ -1,39 +1,49 @@
 package com.example.restart_android_project.adapter
 
-import android.app.Activity
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 import com.example.restart_android_project.R
 import com.example.restart_android_project.data.Fruit
 
-class FruitAdapter(activity: Activity, val resourceId: Int, data: List<Fruit>) :
-    ArrayAdapter<Fruit>(activity, resourceId, data) {
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-        val view: View
-        val viewHolder: ViewHolder
-        if (convertView == null) {
-            view = LayoutInflater.from(context).inflate(resourceId, parent, false)
-            val fruitImage: ImageView = view.findViewById(R.id.fruitImage)
-            val fruitName: TextView = view.findViewById(R.id.fruitName)
-            viewHolder = ViewHolder(fruitImage, fruitName)
-            view.tag = viewHolder
-        } else {
-            view = convertView
-            viewHolder = view.tag as ViewHolder
-        }
+class FruitAdapter(
+    private val fruitList: MutableList<Fruit>,
+    private val itemClick: (item: Fruit) -> Unit
+) : RecyclerView.Adapter<FruitAdapter.ViewHolder>() {
+    val TAG = "ljz"
 
-        val fruit = getItem(position)
-        if (fruit != null) {
-            viewHolder.fruitImage.setImageResource(fruit.imageId)
-            viewHolder.fruitName.text = fruit.name
-        }
-        return view
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view: View =
+            LayoutInflater.from(parent.context).inflate(R.layout.simple_list_item, parent, false)
+        Log.d(TAG, "onCreate${itemCount}")
+        return ViewHolder(view)
     }
 
-    inner class ViewHolder(val fruitImage: ImageView, val fruitName: TextView)
+    override fun getItemCount() = fruitList.size
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        Log.d(TAG, "onBind")
+        holder.bind(fruitList[position], itemClick)
+    }
+
+
+    inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val tv: TextView = view.findViewById(R.id.fruitName)
+        val iv: ImageView = view.findViewById(R.id.fruitImage)
+        val btn: Button = view.findViewById(R.id.fruitBtn)
+
+        fun bind(fruit: Fruit, click: (item: Fruit) -> Unit) {
+            tv.text = fruit.name
+            iv.setImageResource(fruit.imageId)
+            btn.setOnClickListener {
+                click(fruit)
+            }
+        }
+    }
 }
